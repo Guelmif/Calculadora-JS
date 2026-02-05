@@ -1,0 +1,27 @@
+services:
+  api:
+    build: .
+    container_name: calendar-notifier-api
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    volumes:
+      - ./:/app
+
+  db:
+    image: postgres:16-alpine
+    container_name: calendar-notifier-db
+    environment:
+      POSTGRES_DB: calendar_notifier
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
